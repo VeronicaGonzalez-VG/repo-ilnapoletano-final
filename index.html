@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizzeria Pizze il Napolitano</title>
+
+    <meta name="description"
+        content="Pizza il Napoletano ofrece auténticas pizzas italianas en Argentina, elaboradas con recetas tradicionales y el verdadero sabor napolitano.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://medium.com/bentobox-design/font-pairings-our-favorite-google-fonts-for-restaurants-d157e4c5e5fd">
+    <link rel="stylesheet" href="css/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+    <header>
+        <div id="header-container"> <!--el home es unmenu  -->
+
+            <div id="logo"><img src="img/logo-original.webp" alt="logo de Pizzeria Pizze il Napoletano"></div>
+            <nav>
+                <ul>
+                    <li><a href="">HOME</a></li>
+                    <li><a href="">NOSOTROS</a></li>
+                    <li><a href="">SUCURSALES Y DELIVERY</a></li>
+                    <li><a href="">PROMOS</a></a></li>
+                    <li><a href="">CONTACTO</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <main>
+
+        <h1 class="animate__animated animate__backInDown brand-header">Pizza il Napoletano</h1>
+
+        <h2 class="animate__animated animate__backInLeft">NUESTRAS PIZZAS</h2>
+        <ul class="gallery">
+
+        </ul>
+    </main>
+    <footer>
+        <div class="footer-content">
+            <div class="footer-nav">
+                <ul>
+                    <li><a href="">Home</a></li>
+                    <li><a href="">Nosotros</a></li>
+                    <li><a href="">Sucursales & Delivery</a></li>
+                    <li><a href="">Contacto</a></li>
+                    <li><a href="">Promos</a></li>
+                    <li><a href="">Politica de Privacidad</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <a href="https://www.facebook.com"><i class="fa-brands fa-facebook"></i></a>
+                <a href="https://www.x.com"><i class="fa-brands fa-x-twitter"></i></a>
+                <a href="https://www.instagram.com"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2026 Mi sitio web. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón flotante de WhatsApp -->
+    <a href="https://wa.me/5491157993062?text=%C2%A1Hola!%20%F0%9F%91%8B%20Me%20gustar%C3%ADa%20pedir%20una%20pizza.%20%C2%BFCu%C3%A1l%20es%20el%20men%C3%BA%20disponible%20y%20hacen%20env%C3%ADos%20a%20domicilio%3F"
+        class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">¡Chateá con nosotros!</span>
+    </a>
+
+    <script>
+
+        let preciosCarrito = [];
+
+
+
+        function abrirModal(pizza) {
+
+            Swal.fire({
+
+                title: pizza.nombre,
+                html: `<img src="${pizza.imagen}"
+                         alt="${pizza.nombre}"
+                         style="width:100%; border-radius:8px; margin-bottom:12px">
+                    <p style="color:#555; font-size:1rem; margin-bottom:12px">
+                        ${pizza.descripcion}
+                    </p>
+                    <p style="color:#135D76; font-size:2rem; font-weight:bold; margin:0">
+                        $ ${pizza.precio.toLocaleString('es-AR')}
+                    </p>  `,
+                confirmButtonText: 'Cerrar', //nombre del boton
+                confirmButtonColor: '#0D7139', //cambia el color del boton
+                width: '500px' //ancho de la ventana modal
+
+
+
+            });
+        }
+
+
+
+
+
+
+        //const precioTotal=250000;
+        //const cantidadCuotas=12; // 12 Cuotas
+        //const valorCuota=precioTotal/cantidadCuotas;                 // Operadores Matematicos: +, - , * , /
+        //console.log("Valor de la Cuota"+" : "+valorCuota.toFixed(2)+ "$");    // el puntotoFixed hace que sea un numero entero con dos decimales que es lo que puse entre parentesis. el + aca une.
+        //console.log(`Valor de la Cuota: ${ valorCuota } $`); // Template Literals
+        // ` esa comilla se hace con alt + 96
+
+        // const producto = "Café Express";
+        //const precioUnitario = 4000;
+        //const cantidad = 3;
+        //const precioTotal = precioUnitario * cantidad; // Null o Vacio: Ausencia de Valor
+
+
+        // Pedido: 3 unidades de "Café Express".
+        //console.log(`Pedido: ${cantidad} unidades de "${producto}".`);                       // Alt+96 Backtics
+        // Total a pagar: $12000
+        //console.log(`Total a pagar: $${precioTotal}`);
+
+        //esto de arriba, lo puedo poner en funciones:...
+
+        // function mostrarPedido() {
+        //    console.log(`Pedido: ${cantidad} unidades de "${producto}".`);    // Alt+96 Backtics
+        //}
+
+        //function totalPagar() {
+        //  console.log(`Total a pagar: $${precioTotal.toFixed(2)}`);
+        //}
+
+        //mostrarPedido();
+        //totalPagar();
+
+        //function loadProducts(){   //se usa la funcion porque es la que se encargar de invocar al json, por eso no alcanza con solo la variable.
+        //const response=fetch("products.json") // esta variable dentro esta función invoca al json. Response es una variable que se llama Objeto
+        //response guarda un objeto.
+
+        //agregar el async y await es para hacer la función asincrónica y que el programa siga adelante y no se bloquee. Esto es un promesa, quiere decir que puede que en algun momento la información llegue o puede que no llegue nunca.
+        // async function loadProducts() {
+        //   const response = await fetch("products.json"); // response guarda un Objeto
+        // const data =await response.json();            // data guarda el JSON leido
+        //entonces, el fetch te da el json pero sin el formato. response.json lo vuelve a hacer json con su formato
+        //console.log(data);
+        //}
+
+        //document.addEventListener('DOMContentLoaded',loadProducts);  //Esto se usa para que el json muestre la informacion al cargar la pagina. (indica el momento). aca cuando llamo al loadProducts, va sin paréntesis. 
+
+
+        //async function loadProducts() {
+        //  const response = await fetch("products.json"); // response guarda un Objeto
+        //   const data = await response.json();            // data guarda el JSON leido
+        //console.log(data.productos[0].nombre);
+        //  console.log(data.productos[0].precio);
+
+        //otro ejercicio:
+        //if (data.productos.length > 0) {
+        // Hay productos
+
+        //  console.log("Productos cargados con exito!")
+
+        //document.getElementById().textContent   - es para cambiar el contenido de un ID
+        //}
+        //else {
+        //   (data.productos.length < 0)
+        // No hay productos
+
+        //     console.log("No hay productos disponibles")
+        //   } // Fin del If
+        // } // Fin de la Función
+
+
+        //otro ejercicio:
+        // if (data.productos[0].precio < 18000) {
+        //   console.log("Económica: " + data.productos[0].nombre);
+        //}
+        //else if (data.productos[0].precio < 25000) {
+        //  console.log("Intermedio:" + data.productos[0].nombre)
+        //}
+        //else
+        //{
+
+        //console.log  console.log("Premium: " + data.productos[0].nombre);
+        // }
+        //}
+
+        //data.productos.forEach(element=>{
+        //console.log(element.nombre);
+        //}); //va ; porque aca termina la variable del forEach
+
+
+        //otro ejercicio
+        //  const page = document.querySelector('body');
+        //page.innerHTML = '<h1"color:03F7EB"> Hola </h1>';
+        //data.productos.forEach(pizza => {
+        //  const paragraph = document.createElement('p');
+        //paragraph.innerHTML = `Producto: ${pizza.nombre}  - Precio: $${pizza.precio}`;
+        //page.appendChild(paragraph)
+        //})
+
+        // }
+
+
+        //Indica al JSON que aparezca al cargar la pagina   
+        //document.addEventListener('DOMContentLoaded', loadProducts);
+
+        async function cargarProductos() {
+            // Cargar el archivo JSON
+            try {
+                const response = await fetch('products.json');
+                const data = await response.json();
+                console.log(data);
+                const gallery = document.querySelector('.gallery'); //esta linea seleciona el elemento -clase
+                gallery.innerHTML = '';
+                data.productos.forEach(pizza => {
+                    const li = document.createElement('li');
+                    li.innerHTML = ` <div class="box">
+                    <figure>
+                        <img class="img-clickeable" src="${pizza.imagen}" alt="${pizza.nombre}"/>
+                        <figcaption>
+                            <h3>${pizza.nombre}</h3>
+                            <p>$ ${pizza.precio}</p>
+                            <time>${pizza.fecha}</time>
+                        </figcaption>
+                    </figure>
+                    <button class="button" value="${pizza.id}" data-price="$ ${pizza.precio}">
+                        Añadir al carrito <i class="fa-solid fa-cart-shopping"></i>
+                    </button>
+                </div>`;
+
+                    //entonces aca abajo del div, viene la funcion para la ventana modal:
+                    const img = li.querySelector('.img-clickeable');
+                    img.addEventListener('click', () => abrirModal(pizza));
+                    gallery.appendChild(li);
+
+
+                    function calcularPrecio(pizza) {
+
+                        preciosCarrito.push(pizza.precio);
+                        console.log(`Precios en el carrito: $${preciosCarrito}`);
+                        let total=0;
+                        preciosCarrito.foreach(p => {
+                            total=total+p;
+
+
+                        });
+                        console.log(total);
+
+                    }
+
+
+                    const btn = li.querySelector('.button');
+                    btn.addEventListener('click', () => calcularPrecio(pizza));
+
+
+
+
+
+                    //li.innerHTML = `${pizza.nombre} <br> $ ${pizza.precio.toLocaleString('es-AR')}`; // en este renglon puse el nombre de las pizzas y el precio en el renglon de abajo
+                    // gallery.appendChild(li);  //  Este lo tenía demás.
+                }); // End of forEach
+
+
+
+
+
+
+            } // End of try
+            catch (error) {
+                console.error('Error al cargar productos:', error);
+            }  // End of catch
+        } // End of Function
+
+        document.addEventListener('DOMContentLoaded', cargarProductos);
+
+
+
+    </script>
+
+</body>
+
+</html>
